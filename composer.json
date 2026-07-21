@@ -1,0 +1,38 @@
+{
+    "name": "devapeu/cooklang",
+    "description": "A Cooklang recipe parser for PHP.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["cooklang", "recipe", "parser", "markdown"],
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Devapeu\\Cooklang\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Piero del Valle",
+            "email": "devapeu@gmail.com"
+        }
+    ],
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable"
+}
