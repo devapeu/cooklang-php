@@ -18,4 +18,20 @@ final class Formatter
 
         return $tag !== null ? "<{$tag}>{$output}</{$tag}>" : $output;
     }
+
+    public static function formatCookware(string $name, ?string $tag = null): string
+    {
+        return $tag !== null ? "<{$tag}>{$name}</{$tag}>" : $name;
+    }
+
+    public static function formatTimer(array $timer, ?string $tag = null): string
+    {
+        if (($timer['measure'] ?? null) === null) {
+            return '';
+        }
+
+        $output = "{$timer['quantity']} {$timer['measure']}";
+
+        return $tag !== null ? "<{$tag}>{$output}</{$tag}>" : $output;
+    }
 }

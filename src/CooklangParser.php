@@ -111,7 +111,10 @@ final class CooklangParser
                                 $ingredients[] = $data;
                             }
                         } elseif ($ch === '#') {
-                            $formattedInstruction .= $data['name'];
+                            $formattedInstruction .= Formatter::formatCookware(
+                                $data['name'],
+                                $options->cookwareTag,
+                            );
 
                             if ($tempSection !== null) {
                                 $tempSection['cookware'][] = $data['name'];
@@ -119,9 +122,10 @@ final class CooklangParser
                                 $cookware[] = $data['name'];
                             }
                         } elseif ($ch === '~') {
-                            if (($data['measure'] ?? null) !== null) {
-                                $formattedInstruction .= "{$data['quantity']} {$data['measure']}";
-                            }
+                            $formattedInstruction .= Formatter::formatTimer(
+                                $data,
+                                $options->timerTag,
+                            );
                         }
 
                         // the boundary lands on a delimiter: a space is real content and

@@ -31,7 +31,7 @@ $recipe->instructions; // Instruction[], ingredients wrapped in <ingredient> tag
 $recipe->sections;     // Section[]
 ```
 
-`RecipeParser::parse()` returns a `Devapeu\Cooklang\Models\Recipe`:
+`CooklangParser::parse()` returns a `Devapeu\Cooklang\Models\Recipe`:
 
 | Property       | Type            | Description                                   |
 |----------------|-----------------|------------------------------------------------|
@@ -47,11 +47,12 @@ Each `Instruction` implements `Stringable` (so it works directly in string
 interpolation, concatenation, `echo`, etc. with no cast needed), and also exposes
 `text()` for the raw tagged string explicitly and `plain()` to strip ingredient tags.
 
-### Formatting ingredient references
+### Formatting ingredients, cookware, and timers
 
-By default, ingredient references inside `instructions` are wrapped in an
-`<ingredient>` tag (e.g. `<ingredient>2 cups of flour</ingredient>`), so you can
-style or target them from HTML/CSS/JS.
+By default, `@ingredient`, `#cookware`, and `~{timer}` references inside
+`instructions` are each wrapped in a matching tag — `<ingredient>`, `<cookware>`,
+and `<timer>` respectively (e.g. `<ingredient>2 cups of flour</ingredient>`) — so
+you can style or target them from HTML/CSS/JS.
 
 If you don't want any markup, call `plainInstructions()` on the `Recipe` (or `Section`)
 to get all instructions stripped at once, or `plain()` on an individual `Instruction`:
@@ -63,16 +64,16 @@ $recipe->instructions[0]->plain();    // "Add 2 cups of flour to the mix."
 $recipe->plainInstructions()[0];      // "Add 2 cups of flour to the mix."
 ```
 
-Or customize/disable the tag at parse time via `ParserOptions`:
+Or customize/disable each tag independently at parse time via `ParserOptions`:
 
 ```php
 use Devapeu\Cooklang\ParserOptions;
 
-RecipeParser::parse($source, new ParserOptions(ingredientTag: 'span'));
-// "Add <span>2 cups of flour</span> to the mix."
-
-RecipeParser::parse($source, new ParserOptions(ingredientTag: null));
-// "Add 2 cups of flour to the mix."
+CooklangParser::parse($source, new ParserOptions(
+    ingredientTag: 'span',
+    cookwareTag: 'span',
+    timerTag: null, // disables timer tagging entirely
+));
 ```
 
 ## Supported syntax

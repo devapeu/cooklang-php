@@ -162,6 +162,33 @@ test('supports disabling the ingredient tag', function () {
     expect($result->instructions[0]->text())->toBe('Add 2 cups of flour to the mix.');
 });
 
+test('wraps cookware and timers in tags by default', function () {
+    $recipe = 'Pour into a #bowl and leave to stand for ~{15%minutes}.';
+
+    $result = CooklangParser::parse($recipe);
+
+    expect($result->instructions[0]->text())
+        ->toBe('Pour into a <cookware>bowl</cookware> and leave to stand for <timer>15 minutes</timer>.');
+});
+
+test('supports overriding the cookware and timer tags', function () {
+    $recipe = 'Pour into a #bowl and leave to stand for ~{15%minutes}.';
+
+    $result = CooklangParser::parse($recipe, new ParserOptions(cookwareTag: 'span', timerTag: 'em'));
+
+    expect($result->instructions[0]->text())
+        ->toBe('Pour into a <span>bowl</span> and leave to stand for <em>15 minutes</em>.');
+});
+
+test('supports disabling the cookware and timer tags', function () {
+    $recipe = 'Pour into a #bowl and leave to stand for ~{15%minutes}.';
+
+    $result = CooklangParser::parse($recipe, new ParserOptions(cookwareTag: null, timerTag: null));
+
+    expect($result->instructions[0]->text())
+        ->toBe('Pour into a bowl and leave to stand for 15 minutes.');
+});
+
 test('plainInstructions() strips ingredient tags without needing parser options', function () {
     $recipe = 'Add @flour{2%cups} to the mix.';
 
@@ -273,8 +300,7 @@ test('parses the standard example', function () {
         ->and($result->cookware[0])->toBe('bowl')
         ->and($result->cookware[1])->toBe('large non-stick frying pan')
         ->and($result->instructions[1]->text())
-        ->toBe('Pour into a bowl and leave to stand for 15 minutes.');
-
-    // regression: a cookware or timer token without braces must not swallow
-    // the space that follows it
+        // regression: a cookware or timer token without braces must not swallow
+        // the space that follows it
+        ->toBe('Pour into a <cookware>bowl</cookware> and leave to stand for <timer>15 minutes</timer>.');
 });

@@ -8,5 +8,7 @@ final readonly class ParserOptions
 {
     public function __construct(
         public ?string $ingredientTag = 'ingredient',
+        public ?string $cookwareTag = 'cookware',
+        public ?string $timerTag = 'timer',
     ) {}
 }
