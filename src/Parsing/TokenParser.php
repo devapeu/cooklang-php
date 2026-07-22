@@ -14,13 +14,14 @@ final class TokenParser
 
     public static function findBoundary(int $pointer, string $line): int
     {
+        $lineLength = strlen($line);
         $nextSpace = self::findIndex($line, ' ', $pointer + 1);
         $nextBrace = self::findIndex($line, '{', $pointer + 1);
-        $nextSigil = strlen($line);
+        $nextSigil = $lineLength;
 
         $pointer++;
 
-        while ($pointer < strlen($line)) {
+        while ($pointer < $lineLength) {
             if (in_array($line[$pointer], ['@', '#', '~'])) {
                 $nextSigil = $pointer;
                 break;
@@ -36,7 +37,7 @@ final class TokenParser
             return $nextSpace;
         }
 
-        return strlen($line);
+        return $lineLength;
     }
 
     public static function parseBraces(int $nextBrace, string $line): ?array
