@@ -242,6 +242,64 @@ test('parses metadata', function () {
         ->and($result->meta['name'])->toBe('Fried Egg');
 });
 
+test('parses a YAML frontmatter metadata block', function () {
+    $recipe = <<<Cooklang
+        ---
+        servings: 2
+        name: Fried Egg
+        ---
+
+        Add @eggs{2} to a #frying pan{}.
+
+        Cooklang;
+
+    $result = CooklangParser::parse($recipe);
+
+    expect($result->meta['servings'])->toBe(2)
+        ->and($result->meta['name'])->toBe('Fried Egg');
+});
+
+test('parses nested values inside a YAML frontmatter block', function () {
+    $recipe = <<<Cooklang
+        ---
+        tags: [breakfast, quick]
+        source:
+          name: Jamie Oliver
+          url: https://example.com
+        ---
+
+        Add @eggs{2} to a #frying pan{}.
+
+        Cooklang;
+
+    $result = CooklangParser::parse($recipe);
+
+    expect($result->meta['tags'])->toBe(['breakfast', 'quick'])
+        ->and($result->meta['source'])->toBe([
+            'name' => 'Jamie Oliver',
+            'url' => 'https://example.com',
+        ]);
+});
+
+test('YAML frontmatter and >> metadata lines can be combined, later lines winning', function () {
+    $recipe = <<<Cooklang
+        ---
+        servings: 2
+        name: Fried Egg
+        ---
+
+        >> servings: 4
+
+        Add @eggs{2} to a #frying pan{}.
+
+        Cooklang;
+
+    $result = CooklangParser::parse($recipe);
+
+    expect($result->meta['servings'])->toBe('4')
+        ->and($result->meta['name'])->toBe('Fried Egg');
+});
+
 test('skips bad lines', function () {
     $recipe = <<<Cooklang
 

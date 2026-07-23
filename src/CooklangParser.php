@@ -10,6 +10,7 @@ use Devapeu\Cooklang\Models\Recipe;
 use Devapeu\Cooklang\Parsing\Flusher;
 use Devapeu\Cooklang\Parsing\Formatter;
 use Devapeu\Cooklang\Parsing\TokenParser;
+use Symfony\Component\Yaml\Yaml;
 
 final class CooklangParser
 {
@@ -22,7 +23,8 @@ final class CooklangParser
         $cookware = [];
         $instructions = [];
 
-        $lines = array_map('trim', explode("\n", $source));
+        $rawLines = explode("\n", $source);
+        $lines = array_map('trim', $rawLines);
 
         $tempMeta = [];
         $tempSection = null;
@@ -37,10 +39,23 @@ final class CooklangParser
             if ($chunk === '-- ') {
                 // this is a comment so we skip it
                 continue;
-            } elseif ($chunk === '---') {
-                // this is the metadata block YAML style
-                // TODO: Add parsing for this block.
-                // Custom YAML parser or just import a YAML library?
+            } elseif ($line === '---' && $line === $lines[0]) {
+                // YAML frontmatter metadata block: collect the raw (untrimmed)
+                // lines up to the closing fence so indentation-sensitive YAML
+                // (nested maps, lists) parses correctly, then merge it into meta.
+                $yamlLines = [];
+                $i++;
+
+                while ($i < $lineCount && $lines[$i] !== '---') {
+                    $yamlLines[] = $rawLines[$i];
+                    $i++;
+                }
+
+                $yaml = Yaml::parse(implode("\n", $yamlLines));
+
+                if (is_array($yaml)) {
+                    $tempMeta = [...$tempMeta, ...$yaml];
+                }
             } elseif ($chunk === '>> ') {
                 // this is a metadata key value pair
                 $parts = substr($line, 3)

@@ -95,9 +95,7 @@ CooklangParser::parse($source, new ParserOptions(
 - Notes: `@ingredient{}(note)`
 - Sections: `= Section Name` or `== Section Name ==`
 - Comments: `-- line comment` and inline `-- trailing comment`
-- Metadata: `>> key: value`
-
-**Not yet supported:** YAML frontmatter metadata blocks (`---` delimited).
+- Metadata: `>> key: value`, or a YAML frontmatter block delimited by `---` lines (parsed with [`symfony/yaml`](https://symfony.com/doc/current/components/yaml.html), so nested maps and lists are supported)
 
 ## Testing
 
