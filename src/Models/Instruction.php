@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Devapeu\Cooklang\Models;
 
-final readonly class Instruction implements \Stringable
+use JsonSerializable;
+use Stringable;
+
+final readonly class Instruction implements Stringable, JsonSerializable
 {
     public function __construct(
         private string $text,
@@ -23,5 +26,18 @@ final readonly class Instruction implements \Stringable
     public function __toString(): string
     {
         return $this->text;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'text' => $this->text,
+            'plain' => $this->plain(),
+        ];
+    }
+
+    public function jsonSerialize(): array
+    {
+        return $this->toArray();
     }
 }

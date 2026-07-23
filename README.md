@@ -64,6 +64,17 @@ $recipe->instructions[0]->plain();    // "Add 2 cups of flour to the mix."
 $recipe->plainInstructions()[0];      // "Add 2 cups of flour to the mix."
 ```
 
+### Serializing
+
+`Recipe`, `Section`, `Ingredient`, and `Instruction` all expose `toArray()`, and
+implement `JsonSerializable`, so you can convert a parsed recipe (recursively,
+including its sections) to a plain array or JSON:
+
+```php
+$recipe->toArray(); // ['meta' => [...], 'ingredients' => [...], ..., 'sections' => [...]]
+json_encode($recipe);
+```
+
 Or customize/disable each tag independently at parse time via `ParserOptions`:
 
 ```php
