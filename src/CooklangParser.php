@@ -54,13 +54,11 @@ final class CooklangParser
                 $yaml = Yaml::parse(implode("\n", $yamlLines));
 
                 if (is_array($yaml)) {
-                    $tempMeta = [...$tempMeta, ...$yaml];
+                    $tempMeta = array_merge($tempMeta, $yaml);
                 }
             } elseif ($chunk === '>> ') {
                 // this is a metadata key value pair
-                $parts = substr($line, 3)
-                        |> (fn($x) => explode(':', $x, 2))
-                        |> (fn($x) => array_map('trim', $x));
+                $parts = array_map('trim', explode(':', substr($line, 3), 2));
                 $key = $parts[0] ?? null;
                 $value = $parts[1] ?? null;
 

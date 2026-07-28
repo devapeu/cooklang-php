@@ -1,12 +1,13 @@
 {
     "name": "devapeu/cooklang",
     "description": "A Cooklang recipe parser for PHP.",
+    "version": "0.1",
     "type": "library",
     "license": "MIT",
     "keywords": ["cooklang", "recipe", "parser", "markdown"],
     "require": {
-        "php": "^8.5",
-        "symfony/yaml": "^8.1"
+        "php": "^8.0",
+        "symfony/yaml": "^5.4"
     },
     "require-dev": {
         "pestphp/pest": "^4.7"

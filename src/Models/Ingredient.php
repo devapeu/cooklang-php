@@ -6,7 +6,7 @@ namespace Devapeu\Cooklang\Models;
 
 use JsonSerializable;
 
-final readonly class Ingredient implements JsonSerializable
+final class Ingredient implements JsonSerializable
 {
     public function __construct(
         public string $name,

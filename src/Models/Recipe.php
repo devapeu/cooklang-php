@@ -6,7 +6,7 @@ namespace Devapeu\Cooklang\Models;
 
 use JsonSerializable;
 
-final readonly class Recipe implements JsonSerializable
+final class Recipe implements JsonSerializable
 {
     /**
      * @param Ingredient[] $ingredients

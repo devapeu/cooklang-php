@@ -8,7 +8,7 @@ A [Cooklang](https://cooklang.org/) recipe parser for PHP.
 composer require devapeu/cooklang
 ```
 
-Requires PHP 8.5 or higher.
+Requires PHP 8.0 or higher.
 
 ## Usage
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Devapeu\Cooklang;
 
-final readonly class ParserOptions
+final class ParserOptions
 {
     public function __construct(
         public ?string $ingredientTag = 'ingredient',

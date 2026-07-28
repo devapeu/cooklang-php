@@ -7,7 +7,7 @@ namespace Devapeu\Cooklang\Models;
 use JsonSerializable;
 use Stringable;
 
-final readonly class Instruction implements Stringable, JsonSerializable
+final class Instruction implements Stringable, JsonSerializable
 {
     public function __construct(
         private string $text,
